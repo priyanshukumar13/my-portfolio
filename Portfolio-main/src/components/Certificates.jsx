@@ -1,23 +1,62 @@
-import React from 'react';
 import { certificates } from '../data/portfolioData';
+import mongodbLogo from '../assets/about/mongodb.png';
 
 const CertificateCard = ({ cert, aosDelay }) => (
   <div 
     data-aos="zoom-in"
     data-aos-delay={aosDelay}
-    className="bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-white/25 hover:scale-105 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-all duration-500 cursor-default group"
+    className="h-full flex flex-col bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-white/25 hover:scale-105 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-all duration-500 cursor-default group"
   >
     <div className="flex items-start gap-4">
-      <span className="text-2xl mt-0.5 group-hover:scale-110 transition-transform duration-300">{cert.icon}</span>
-      <div>
+      {cert.logo === 'microsoft' ? (
+        <svg
+          aria-label="Microsoft logo"
+          role="img"
+          viewBox="0 0 24 24"
+          className="w-8 h-8 mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300"
+        >
+          <path fill="#f25022" d="M1 1h10v10H1z" />
+          <path fill="#7fba00" d="M13 1h10v10H13z" />
+          <path fill="#00a4ef" d="M1 13h10v10H1z" />
+          <path fill="#ffb900" d="M13 13h10v10H13z" />
+        </svg>
+      ) : cert.logo === 'mongodb' ? (
+        <img
+          src={mongodbLogo}
+          alt="MongoDB logo"
+          className="w-16 h-8 mt-0.5 shrink-0 rounded bg-white px-1 py-1 object-contain group-hover:scale-110 transition-transform duration-300"
+        />
+      ) : (
+        <span className="text-2xl mt-0.5 group-hover:scale-110 transition-transform duration-300">{cert.icon}</span>
+      )}
+      <div className="min-w-0">
         <h3 className="text-white font-bold text-sm md:text-base leading-tight mb-1 group-hover:text-white transition-colors">
           {cert.name}
         </h3>
         <p className="text-white/50 text-xs font-semibold uppercase tracking-wider">
           {cert.issuer}
         </p>
+        {cert.date && (
+          <p className="text-white/60 text-xs mt-2">
+            Issued <time dateTime={cert.dateTime}>{cert.date}</time>
+          </p>
+        )}
       </div>
     </div>
+    {cert.credentialUrl && (
+      <a
+        href={cert.credentialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View credential for ${cert.name}`}
+        className="inline-flex items-center gap-2 mt-auto pt-5 text-sm font-bold text-white/90 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        View Credential
+        <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </a>
+    )}
   </div>
 );
 

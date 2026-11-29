@@ -306,6 +306,22 @@ export const certificates = {
       issuer: "Kennesaw State University",
       icon: "💼",
     },
+    {
+      name: "Microsoft Certified: SQL AI Developer Associate",
+      issuer: "Microsoft",
+      date: "August 2026",
+      dateTime: "2026-08",
+      credentialUrl: "https://learn.microsoft.com/en-us/users/priyanshukumar-5941/credentials/1b39f8029fc115f3",
+      logo: "microsoft",
+    },
+    {
+      name: "MongoDB Certified Associate Atlas Administrator",
+      issuer: "MongoDB",
+      date: "July 2026",
+      dateTime: "2026-07",
+      credentialUrl: "https://www.credly.com/badges/ed3268f7-7a1e-4be0-a631-421bc5b8732a/public_url",
+      logo: "mongodb",
+    },
   ],
   viewAllUrl: "/Certificates.pdf",
 };
